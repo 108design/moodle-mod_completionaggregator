@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 /**
- * File documentation for lang/de/completionaggregator.php.
+ * File documentation for lang/de_du/completionaggregator.php.
  *
  * @package   mod_completionaggregator
  * @copyright 2026 Andreas Giesen <andreas@108design.com>
