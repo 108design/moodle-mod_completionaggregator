@@ -32,8 +32,19 @@ final class mod_completionaggregator_mod_form extends moodleform_mod {
 
         $mform->addElement('header', 'aggregationrule', get_string('aggregationrule', 'completionaggregator'));
         $options = $this->source_options();
-        $mform->addElement('autocomplete', 'sourcecmids', get_string('sourceactivities', 'completionaggregator'), $options,
-            ['multiple' => true]);
+        $saved = $this->_instance ? \mod_completionaggregator\local\repository::get_source_ids((int)$this->_instance) : [];
+        $ordered = [];
+        foreach (optional_param_array('sourcecmids', $saved, PARAM_INT) as $cmid) {
+            if (is_scalar($cmid) && isset($options[$cmid])) {
+                $ordered[$cmid] = $options[$cmid];
+            }
+        }
+        $mform->addElement('select', 'sourcecmids', get_string('sourceactivities', 'completionaggregator'),
+            $ordered + $options, ['multiple' => true, 'data-source-order' => '1',
+                'data-move-up' => get_string('moveup'), 'data-move-down' => get_string('movedown'),
+                'data-remove' => get_string('remove')]);
+        global $PAGE;
+        $PAGE->requires->js_call_amd('mod_completionaggregator/source_order', 'init');
         $mform->addHelpButton('sourcecmids', 'sourceactivities', 'completionaggregator');
         $mform->setType('sourcecmids', PARAM_INT);
         $mform->addElement('html', \mod_completionaggregator\local\context_help::field_icon('sourcecmids', 'selection'));
