@@ -20,6 +20,8 @@ require_once($CFG->dirroot . '/course/moodleform_mod.php');
 
 final class mod_completionaggregator_mod_form extends moodleform_mod {
     public function definition(): void {
+        global $PAGE;
+        $PAGE->requires->js_call_amd('mod_completionaggregator/autocomplete_guard', 'init');
         global $CFG;
         $mform = $this->_form;
         \mod_completionaggregator\local\context_help::register_activity_settings();

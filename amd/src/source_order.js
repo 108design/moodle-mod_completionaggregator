@@ -11,6 +11,9 @@
 // Licensed under the Software License in LICENSE.md.
 
 import Autocomplete from 'core/form-autocomplete';
+import {init as initAutocompleteGuard} from './autocomplete_guard';
+
+initAutocompleteGuard();
 import Notification from 'core/notification';
 import {getString} from 'core/str';
 
